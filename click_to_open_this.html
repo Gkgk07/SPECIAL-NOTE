@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffe5ec, #ffc2d1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* FLOATING ENVELOPE */
+#envelope {
+  width: 300px;
+  height: 200px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+  cursor: pointer;
+  position: relative;
+  animation: float 2.5s ease-in-out infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+#envelope span {
+  font-weight: 700;
+  color: #555;
+  pointer-events: none;
+}
+
+/* OPEN ANIMATION */
+#envelope.open {
+  animation: explode 0.7s forwards;
+}
+
+@keyframes explode {
+  to {
+    opacity: 0;
+    transform: scale(2) rotate(15deg);
+  }
+}
+
+/* CARD */
+#card {
+  position: fixed;
+  width: 400px;
+  background: white;
+  padding: 40px;
+  border-radius: 28px;
+  box-shadow: 0 40px 90px rgba(0,0,0,0.45);
+  text-align: center;
+  transform: scale(0.5);
+  opacity: 0;
+  transition: all 0.6s ease;
+  z-index: 10;
+}
+
+#card.show {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* SHAKE ANIMATION */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+#card.shake {
+  animation: shake 0.4s;
+}
+
+h1 {
+  color: #e63946;
+  margin-bottom: 14px;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+button {
+  flex: 1;
+  padding: 18px;
+  border: none;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-4px);
+}
+
+.yes {
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  color: white;
+}
+
+.maybe {
+  background: linear-gradient(135deg, #ffd166, #ffb703);
+}
+
+.no {
+  background: #adb5bd;
+}
+
+/* RESULT TEXT */
+#result {
+  display: none;
+  margin-top: 18px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+#tryAgain {
+  display: none;
+  margin-top: 14px;
+  font-weight: 600;
+  color: #555;
+}
+
+/* HEARTS */
+.heart {
+  position: fixed;
+  font-size: 26px;
+  animation: rise 2.2s linear forwards;
+  z-index: 20;
+}
+
+@keyframes rise {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-220px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="envelope">
+  <span>Tap to open 💌</span>
+</div>
+
+<div id="card">
+  <h1>I’M IN LOVE WITH YOU, NITU ❤️</h1>
+
+  <p>Valentine’s Day is on the 14th, but you’ll be travelling.</p>
+  <p>So we’ll celebrate ours on the 28th.</p>
+
+  <p>Honestly… every day with you already feels like Valentine’s Day.</p>
+  <p>It just makes me sad we don’t get to meet as often as I want.</p>
+
+  <p style="font-weight:700;">Will you be my Valentine?</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="accept()">YES 💖</button>
+    <button class="maybe" onclick="accept()">Yes… maybe 😌</button>
+    <button class="no" onclick="nope()">Nooo 🙄</button>
+  </div>
+
+  <div id="tryAgain">Nice try 😌 Try again.</div>
+  <div id="result">Knew it 😌❤️</div>
+
+  <p style="margin-top:16px;font-weight:700;">— Gokul</p>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const card = document.getElementById("card");
+
+envelope.addEventListener("click", () => {
+  envelope.classList.add("open");
+  setTimeout(() => {
+    card.classList.add("show");
+  }, 500);
+});
+
+function accept() {
+  document.getElementById("tryAgain").style.display = "none";
+  const res = document.getElementById("result");
+  res.style.display = "block";
+
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.top = "80vh";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2200);
+  }
+}
+
+function nope() {
+  card.classList.remove("shake");
+  void card.offsetWidth; // reset animation
+  card.classList.add("shake");
+  document.getElementById("tryAgain").style.display = "block";
+}
+</script>
+
+</body>
+</html>
